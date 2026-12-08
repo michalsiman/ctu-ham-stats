@@ -22,11 +22,13 @@ if CONFIG_LOCAL_INI_PATH.is_file():
 def _ini_get(section: str, option: str, fallback: str) -> str:
     return _ini.get(section, option, fallback=fallback)
 
-# URL denního CSV exportu ČTÚ (otevřená data, aktualizace denně ~05:00)
+# URL CSV exportu ČTÚ (otevřená data, aktualizace denně ~05:00). Od prosince 2026 vrací původní soubor
+# na data.ctu.gov.cz/…/import_radiove_kmitocty_opravneni.csv jen HTML přesměrování sem.
 CSV_URL = os.getenv(
     "CTU_CSV_URL",
-    "https://data.ctu.gov.cz/sites/default/files/imports/"
-    "import_radiove_kmitocty/import_radiove_kmitocty_opravneni.csv",
+    "https://ctu.gov.cz/vyhledavaci-databaze/"
+    "databaze-pridelenych-radiovych-kmitoctu-podle-vydanych-pridelu-a-individualnich-opravneni/"
+    "amateri/export/csv?db_sluzby=1&use_pager=0",
 )
 
 # Statistiky německých personengebundených značek (aktuální stav).
