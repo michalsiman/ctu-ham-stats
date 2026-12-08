@@ -5,3 +5,4 @@ data/
 .pytest_cache/
 docker-compose.override.yml
 config.local.ini
+.healthcheck-push
